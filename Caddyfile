@@ -1,0 +1,21 @@
+{
+  auto_https off
+}
+
+:80 {
+	root * /srv/html
+	file_server
+
+	header {
+		-ETag
+		-Last-Modified
+		Server "Microsoft-IIS/5.0"
+		Cookie "Set-Cookie: ASPSESSIONIDSSACTTAS=AEINGBKBBACLDGCNIGEINIBI; path=/"
+	
+	}
+
+	handle_errors {
+		rewrite /{err.status_code}.html
+		file_server
+	}
+}
